@@ -1,5 +1,13 @@
 from langchain.mcp import MCPAdapter
 import asyncio
+import os
+
+# Path to the MCP server script
+mcp_server_script = os.path.join((os.path.dirname(os.path.abspath(__file__))), "first_mcpserver_stdio.py")
+
+# Path to the Vitual environment
+venv_path = os.path.join((os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".venv")
+
 
 async def main():
 
@@ -8,8 +16,8 @@ async def main():
         {
             "mcpServers": {
                 "data_fetch_mcp_stdio": {
-                    "command": r"C:\Users\Prachi\OneDrive\Desktop\Programs\MCP\MCPServer\.venv\Scripts\python.exe",
-                    "args": [r"C:\Users\Prachi\OneDrive\Desktop\Programs\MCP\MCPServer\CH-1_CreateMCP\first_mcpserver_stdio.py"]
+                    "command": os.path.join(venv_path, "Scripts" , "python.exe"),
+                    "args": [str(mcp_server_script)]
                 }
             }
         }
