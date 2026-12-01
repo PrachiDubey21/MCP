@@ -1,0 +1,658 @@
+MCP Servers (Model Context Protocol)
+MCP (Model Context Protocol) is an open standard that allows AI applications 
+like ChatGPT, Claude, and other AI assistants to connect with external tools, 
+data sources, and services.
+
+Think of MCP as a bridge between an AI model and external applications.
+
+For example, an AI assistant can use an MCP server to:
+- Read files from your computer.
+- Fetch information from a database.
+- Access GitHub repositories.
+- Search the web.
+- Interact with APIs.
+- Execute permitted operations in external applications.
+
+----------------------------------------------------------------------------
+
+MCP Server
+An MCP Server is a program that exposes tools, resources, and prompts 
+to an AI application through the MCP protocol.
+
+For example, suppose you have a MySQL database.
+Instead of manually writing SQL queries every time, you can connect an AI 
+assistant to an MCP server that provides database operations.
+
+You could ask:
+"Show me all students whose CGPA is greater than 8."
+
+The AI can use the MCP server to access the database and retrieve the results.
+
+
+There are three main components:
+1. MCP Host: The AI application where the user interacts with the AI. Example: ChatGPT or Claude.
+2. MCP Client: Maintains the connection between the host and an MCP server.
+3. MCP Server: Provides access to external tools, resources, and prompts.
+
+
+
+Main Features of MCP
+MCP servers expose three main capabilities:
+
+Component	             Purpose
+Tools	                 Perform actions, such as querying a database
+Resources	             Provide data, such as files and documents
+Prompts	                 Provide reusable prompt templates
+
+
+-------------------------------------------------------------------------------
+
+       +---------------------------+
+       |           START           |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |     User Sends a Query    |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |    AI Application (Host)  |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |        MCP Client         |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Connects to MCP Server    |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Discovers Available Tools |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |    AI Selects Required    |
+       |           Tool            |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Sends Tool Call Request   |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |        MCP Server         |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Executes Requested        |
+       |        Operation          |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Interacts with External   |
+       | System (DB / API / Files) |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Receives Execution Result |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Returns Result to Client  |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | AI Processes the Result   |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       | Displays Response to User |
+       +---------------------------+
+                    |
+                    v
+       +---------------------------+
+       |            END            |
+       +---------------------------+
+
+------------------------------------------------------------------------------
+
+       +--------------------------------+
+       |             CLIENT             |
+       | Sends requests and receives   |
+       | responses from MCP Server     |
+       +--------------------------------+
+                    |
+                    | Communication
+                    v
++------------------------------------------------------+
+|                     MCP SERVER                       |
+|                                                      |
+|  +------------------------+  +---------------------+ |
+|  |    SERVER-SENT EVENTS  |  |  MESSAGE ENDPOINT   | |
+|  |                        |  |                     | |
+|  | Sends server updates,  |  | Receives and        | |
+|  | notifications and      |  | processes client   | |
+|  | event notifications.  |  | requests/messages. | |
+|  +------------------------+  +---------------------+ |
+|             |                         |              |
++------------------------------------------------------+
+              |                         |
+              v                         v
+     +------------------+      +----------------------+
+     |     MongoDB      |      |     PREMIERE PRO     |
+     |                  |      |                      |
+     | Stores and       |      | Provides video       |
+     | retrieves        |      | editing functionality|
+     | application data.|      | through integration.|
+     +------------------+      +----------------------+
+                                         ^
+                                         |
+                                +----------------------+
+                                |        FIGMA         |
+                                |                      |
+                                | Provides design and  |
+                                | prototyping features |
+                                | through integration.|
+                                +----------------------+
+
+1. Client
+The person asking for something
+- Client is the application through which we interact with AI.
+- It sends requests to the MCP server.
+- It receives the results back.
+Example: You ask ChatGPT to retrieve information from Figma.
+
+Think of the client as a customer asking for a service.
+
+
+2. MCP Server
+The middleman
+- It connects the AI application with external applications.
+- It receives requests from the client.
+- It decides which available tool or service is needed.
+- It communicates with that service and returns the result.
+Example: The MCP server receives your request and communicates with Figma to retrieve design information.
+
+Think of it as a waiter in a restaurant. You give the waiter your order, and the waiter communicates with the kitchen.
+
+
+3. Server-Sent Events (SSE)
+Sending updates
+- SSE allows the server to send updates to the client.
+- It is useful when the server needs to send information continuously.
+- The client does not need to repeatedly ask for updates.
+Example: The server sends updates to the client while a long-running task is being processed.
+
+Think of it as receiving live notifications on your phone.
+
+
+4. Message Endpoint
+Receiving messages
+- It is the endpoint through which the client sends messages or requests to the server.
+- The server receives the request and processes it.
+Example: You ask the AI to retrieve your Figma project details. The request reaches the server through the message endpoint.
+
+Think of it as a reception desk where requests are received.
+
+
+5. MongoDB
+Database
+- MongoDB is a database.
+- It stores application information.
+- The MCP server can communicate with MongoDB to retrieve or update data.
+Example: You ask the AI to find a particular user's information stored in MongoDB.
+
+Think of it as a storage room where information is kept.
+
+
+6. Figma
+External Application
+- Figma is a design application.
+- It is used to create UI designs, wireframes and prototypes.
+- An MCP server can connect to Figma and provide its functionality to an AI assistant.
+Example: You ask AI to inspect your Figma design.
+
+
+7. Premiere Pro
+External Application
+- Premiere Pro is a video-editing application.
+- An MCP integration can expose video-editing-related tools to an AI assistant.
+- The AI can use those tools to perform supported operations.
+Example: You ask an AI assistant to perform an available editing operation through an integration.
+
+MCP working flow
+1. Client   
+   You give a command to the AI: "Retrieve my project details."
+
+2. MCP Client   
+   It communicates with the MCP server and helps the AI discover and use available tools.
+
+3. MCP Server
+   The server receives the tool request and handles the communication with the connected service.
+
+4. Message Endpoint
+   Receives the request from the client.
+
+5. MongoDB
+   The server uses the database tool to retrieve your project details.
+
+6. MCP Server
+   Receives the database result and sends it back to the client.
+
+7. Client
+   
+AI displays the retrieved project details to you.
+
+
+-----------------------------------------------------------------------
+
+Why Do We Need MCP? (Problem Before MCP)
+
+Before MCP, developers had to write their own code and logic to connect an 
+application with external services, such as an Oracle Database API.
+
+1. Problems with the Traditional Approach
+The developer had to handle everything manually:
+
+1. API URL Changes: If the API URL changes, the developer needs to update the 
+URL in the code.
+
+2. API Logic Changes: If the API's working logic changes, the developer must 
+modify their integration code accordingly.
+
+3. Different Services: If the developer wants to connect to a different database 
+or service API, they need to write separate integration logic.
+
+4. Connection Details: The developer must manage the connection details and 
+configurations for each service separately.
+
+Problem: The developer has to manage all these changes and integrations 
+themselves, making the code difficult to maintain.
+
+
+
+2. Solution – MCP Server
+
+To solve this problem, MCP provides a standardized way to connect AI a
+pplications with external services.
+
+- A service provider, such as Oracle, can provide an MCP server that exposes
+ different functions to developers.
+
+- Instead of writing separate API integration logic, the developer connects to
+ the MCP server.
+
+- The MCP server handles the internal communication with the APIs.
+
+- If the API URL or internal implementation changes, those changes can be
+ handled inside the MCP server without requiring changes to the AI 
+ application's integration code, as long as its exposed interface remains 
+ the same.
+
+3. JSON Configuration – The USB-C Analogy
+- A JSON configuration file contains the details required to connect to an 
+MCP server.
+- The developer specifies the MCP server they want to connect to in the 
+configuration.
+- The MCP client uses this configuration to establish the connection with the 
+required MCP server.
+
+
+USB-C Analogy:
+Just as USB-C provides a common standard for connecting different devices 
+without needing a completely different connector for every device, MCP provides
+ a common standard for connecting AI applications with different services.
+
+Remember: MCP reduces the need for developers to write and maintain separate 
+integration logic for every external service.
+
+-----------------------------------------------------------------------------
+
+MCP Services
+
+MCP architecture allows AI applications to connect with different types of 
+services through MCP servers.
+
+The different services include:
+
+1. Data and File Systems: Used to access, read, write and manage data, 
+databases and files.
+
+2. Developer Tools: Used for development-related tasks such as GitHub, 
+debugging, testing and version control.
+
+3. Productivity Tools: Used to manage daily work, such as emails, calendars, 
+documents and task management.
+
+4. Chat Interfaces: Applications that allow users to interact with AI 
+assistants through conversations.
+
+5. IDEs and Code Editors: Development environments where developers write,
+ edit and manage code.
+
+6. Other AI Applications: Other AI-powered applications that can communicate 
+and share information through MCP.
+
+Main Idea: MCP acts as a common communication standard that allows AI 
+applications to connect with different services without requiring a completely 
+different integration approach for every service.
+
+
+------------------------------------------------------------------------------
+
+MCP Architecture – Main Components
+MCP architecture consists of three main components:
+
+1. MCP Host: The environment or application where we establish the connection 
+with MCP servers. It provides the interface for interacting with AI and 
+external services.
+
+Example: VS Code, Claude Desktop.
+
+
+2. MCP Client: The component responsible for maintaining communication 
+between the MCP Host and MCP Server. It sends requests and receives responses.
+
+
+3. MCP Server: The service provider that exposes different tools and 
+functionalities to the AI application.
+
+Example: A GitHub MCP Server or Oracle Database MCP Server.
+
+
+Simple Example
+Component	  Real-life example
+MCP Host	  VS Code
+MCP Client	  Communication component inside VS Code
+MCP Server	  GitHub / Oracle MCP Server
+
+Remember: Host = Environment, Client = Communication, Server = Service Provider.
+
+-----------------------------------------------------------------------------
+
+Types of MCP Transport Mechanisms
+
+MCP supports different transport mechanisms to establish communication between 
+the MCP Client and MCP Server.
+
+1. STDIO Transport (Standard Input/Output)
+
+- Used when we run an MCP server locally on our own machine.
+
+- We download or install the MCP server package and run it locally.
+
+- The MCP client communicates with the server using standard input (stdin) and 
+standard output (stdout).
+
+- It is generally suitable for local development and personal use.
+
+Example: Running an MCP server locally inside VS Code to access files or 
+databases.
+
+
+
+2. Streamable HTTP Transport
+
+- Used when the MCP server is hosted remotely and needs to be accessed over a 
+network.
+
+- It works through HTTP communication, similar to normal GET and POST requests.
+
+- Authentication details, such as access tokens, can be provided to authorize 
+requests.
+
+- Multiple users or applications can connect to the same remotely hosted MCP 
+server.
+
+- It is suitable for applications that need to serve multiple users.
+
+Example: Hosting an MCP server on a cloud server so multiple developers can 
+access its functionality.
+
+
+
+Difference Between Both
+STDIO Transport	                    Streamable HTTP Transport
+Runs locally	                    Can run remotely
+Uses stdin and stdout	            Uses HTTP
+Usually for local development	    Suitable for shared applications
+No HTTP connection required	        Uses HTTP communication
+Communicates with a local process	Communicates through a network
+
+Remember:
+- STDIO = Local MCP server communication.
+- Streamable HTTP = Remote MCP server communication over HTTP.
+
+-------------------------------------------------------------------------
+
+Transport Layer in MCP
+
+The Transport Layer is the Communication Layer of MCP.
+- It defines how the MCP Client and MCP Server communicate with each other.
+- It handles sending requests and receiving responses.
+- It provides the communication mechanism between the client and server.
+
+
+MCP supports two main transport mechanisms:
+
+1. STDIO: Communication through standard input and output (locally).
+2. Streamable HTTP: Communication through HTTP requests and responses 
+(locally or remotely, commonly used for hosted servers).
+
+Remember: Transport Layer = Defines how data travels between the MCP Client 
+and MCP Server.
+
+
+
+
+Data Layer in MCP
+
+The Data Layer is the layer where we define what data or information we need.
+
+- It defines what information the MCP client wants to access from the MCP server.
+
+- It specifies the data, resources, and tools required for the interaction.
+
+- It helps the AI application access the required information from external services.
+
+Remember: Data Layer = Defines what data we need, while the Transport Layer 
+defines how we communicate to get that data.
+
+------------------------------------------------------------------------------
+
+uv init
+uv sync
+uv add fastmcp
+.venv/Scripts/activate
+pip list
+fastmcp
+
+to run server -
+python folder/filename
+
+-----------------------------------------------------------------------------
+
+LANGCHAIN CLIENT-SERVER working
+
+                    ┌──────────────────────────┐
+                    │           USER           │
+                    │      Sends a request     │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │   LANGCHAIN APPLICATION  │
+                    │                          │
+                    │ Receives the user request│
+                    │ and decides what needs   │
+                    │ to be done.              │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │       MCP ADAPTER        │
+                    │                          │
+                    │ Connects LangChain with  │
+                    │ the MCP server.          │
+                    │                          │
+                    │ Manages communication    │
+                    │ and tool integration.    │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │   SERVER CONFIGURATION   │
+                    │                          │
+                    │ Specifies:               │
+                    │ - Transport: STDIO       │
+                    │ - Python executable      │
+                    │ - Server script path     │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │     MCP SERVER STARTS    │
+                    │                          │
+                    │ FastMCP launches the     │
+                    │ Python server process.   │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │    STDIO CONNECTION      │
+                    │                          │
+                    │ Client and server        │
+                    │ communicate using       │
+                    │ standard input/output.   │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │      TOOL DISCOVERY      │
+                    │                          │
+                    │ Client requests the list │
+                    │ of available MCP tools.  │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │       MCP SERVER         │
+                    │                          │
+                    │ Exposes tools registered │
+                    │ using @mcp.tool().       │
+                    │                          │
+                    │ Example:                 │
+                    │ - fetch()                │
+                    │ - process(path)          │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │     TOOL DEFINITIONS     │
+                    │                          │
+                    │ Returns tool names,      │
+                    │ descriptions and input   │
+                    │ parameter schemas.       │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │       MCP ADAPTER        │
+                    │                          │
+                    │ Converts MCP tools into  │
+                    │ LangChain StructuredTool │
+                    │ objects.                 │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────┐
+                    │   LANGCHAIN APPLICATION  │
+                    │                          │
+                    │ Receives the available   │
+                    │ tools and can use them.  │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+                       ┌──────────────────┐
+                       │  TOOL REQUIRED?  │
+                       └────────┬─────────┘
+                                │
+                   ┌────────────┴────────────┐
+                   │                         │
+                  NO                        YES
+                   │                         │
+                   ▼                         ▼
+          ┌──────────────────┐    ┌─────────────────────┐
+          │ Generate response│    │ Select appropriate  │
+          │ without invoking │    │ tool and prepare    │
+          │ an MCP tool.     │    │ its arguments.      │
+          └────────┬─────────┘    └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │   MCP ADAPTER       │
+                   │              │ Sends tool-call     │
+                   │              │ request to server.  │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │     MCP SERVER      │
+                   │              │ Receives the tool   │
+                   │              │ call and arguments. │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │  TOOL EXECUTION     │
+                   │              │ Executes the actual │
+                   │              │ Python function.    │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │   TOOL RESULT       │
+                   │              │ Server returns the  │
+                   │              │ execution result.   │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │    MCP ADAPTER      │
+                   │              │ Passes result back  │
+                   │              │ to LangChain.       │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   │                         ▼
+                   │              ┌─────────────────────┐
+                   │              │  LANGCHAIN APP      │
+                   │              │ Processes the tool  │
+                   │              │ result.             │
+                   │              └──────────┬──────────┘
+                   │                         │
+                   └────────────┬────────────┘
+                                │
+                                ▼
+                    ┌──────────────────────────┐
+                    │     FINAL RESPONSE       │
+                    │                          │
+                    │ Returns the response to  │
+                    │ the user.                │
+                    └──────────────────────────┘
+
+--------------------------------------------------------------------------------
