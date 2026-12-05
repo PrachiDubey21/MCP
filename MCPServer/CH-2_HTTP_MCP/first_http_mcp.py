@@ -4,7 +4,7 @@ from fastmcp import FastMCP
 mcp = FastMCP()
 
 @mcp.tool()
-def fetch():
+def fetch_http():
     """Use this tool to fetch data from a source."""
 
     # Simulate fetching data from a source
@@ -14,7 +14,7 @@ def fetch():
 
 
 @mcp.tool()
-def process(path:str):
+def process_http(path:str):
     """Use this tool to process the fetched data."""
 
     # Simulate processing the fetched data
