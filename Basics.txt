@@ -749,3 +749,7 @@ MCP Inspector helps you perform all these checks through a graphical interface.
    Inspector Displays Output
 
 ------------------------------------------------------------------------------
+
+uvx -> python
+npx -> node
+mcp -> uvx/npx
