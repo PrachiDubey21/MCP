@@ -4,7 +4,7 @@ import asyncio
 
 async def main():
 
-    # Configure only the DuckDuckGo MCP server
+    # Configure the DuckDuckGo MCP server
     config = {
         "mcpServers": {
             "ddg-search": {

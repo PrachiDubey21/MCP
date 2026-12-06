@@ -832,6 +832,7 @@ dependencies = [
     { name = "fastmcp" },
     { name = "langchain", extra = ["mcp"] },
     { name = "mcp" },
+    { name = "python-dotenv" },
 ]
 
 [package.metadata]
@@ -839,6 +840,7 @@ requires-dist = [
     { name = "fastmcp", specifier = ">=4.2.6" },
     { name = "langchain", extras = ["mcp"], specifier = ">=1.5.2" },
     { name = "mcp", specifier = ">=2.3.0" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
 [[package]]
